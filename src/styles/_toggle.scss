@@ -1,0 +1,65 @@
+@use 'vars' as vars;
+@use 'mixins' as mx;
+
+.main-background-change {
+  align-self: center;
+  justify-self: end;
+  @include mx.grid-center;
+}
+
+.darkmode-toggle-label {
+  width: vars.$toggle-width;
+  height: vars.$toggle-height;
+  position: relative;
+  background-color: vars.$background-dark;
+  border-radius: 50px;
+  border: 2px solid var(--toggle-border);
+  box-shadow: vars.$toggle-box-shadow;
+  cursor: pointer;
+  display: block;
+  transition: 0.3s;
+}
+
+.darkmode-toggle-label:after {
+  content: '';
+  width: vars.$toggle-btn-size;
+  height: vars.$toggle-btn-size;
+  position: absolute;
+  background-color: var(--toggle-bg);
+  box-shadow: 0px 5px 10px var(--toggle-bg);
+  border-radius: 50px;
+  top: 3.5px;
+  left: vars.$toggle-side-inner-gap;
+  transition: 0.3s;
+}
+
+.darkmode-toggle {
+  width: 0;
+  height: 0;
+  visibility: hidden;
+}
+
+input:checked + .darkmode-toggle-label:after {
+  left: calc(
+    vars.$toggle-width - vars.$toggle-btn-size - vars.$toggle-side-inner-gap
+  );
+  // transform: translateX(-100%);
+}
+
+.toggle-icon {
+  scale: 2;
+  position: absolute;
+  z-index: 3;
+  top: calc(50% - 4.5px);
+  // transform: translateY(-50%);
+  // left: vars.$toggle-side-inner-gap;
+}
+
+.sun {
+  left: calc(vars.$toggle-side-inner-gap + 0.52rem);
+}
+
+.moon {
+  left: calc(vars.$toggle-width - vars.$toggle-side-inner-gap - 0.85rem);
+  // display: none;
+}
